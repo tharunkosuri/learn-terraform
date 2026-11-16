@@ -2,11 +2,16 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
   description = "This is the instance type for web application"
+
+  validation {
+    condition = contains(["t3.micro", "t3.small", "t3.medium"], var.instance_type)
+    error_message = "The instance type must be one of :: t3.micro , t3.small , t3.medium. "
+  }
 }
 
 variable "ami_id" {
   type        = string
-  default     = "ami-0055977a6e828a4f4"
+  #default     = "ami-0055977a6e828a4f4"
   description = "This is the ami id for web application"
 }
 

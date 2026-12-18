@@ -23,10 +23,29 @@ resource "aws_instance" "provisioners" {
     host = self.public_ip
   }
 
-  provisioner "remote-exec" {
+/*   provisioner "remote-exec" {
     inline = [
       "sudo dnf install nginx -y",
       "sudo systemctl start nginx"
+    ]
+  } */
+
+/*   provisioner "remote-exec" {
+    when = destroy
+    inline = [
+      "sudo systemctl stop nginx"
+    ]
+  } */
+
+  provisioner "file" {
+    source = "bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+      "chmod +x /tmp/bootstrap.sh",
+      "sudo sh /tmp/bootstrap.sh"
     ]
   }
 
